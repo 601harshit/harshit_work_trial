@@ -1,0 +1,112 @@
+{
+  "flow": "pr-from-video",
+  "description": "Runnable PR flow DERIVED from the Gemini extraction of the input video (flows/extracted.flow.json). PR steps sliced from the 54-step PR→PO→SI extraction; value-help/menu interactions normalized to the engine's proven semantic verbs. Values carried from the video: material=TG11, quantity=21 (plant normalized from \"US Plant\" to 1710).",
+  "provenance": {
+    "material": {
+      "value": "TG11",
+      "from": "extraction (data key ~/material/i)"
+    },
+    "quantity": {
+      "value": "21",
+      "from": "extraction (data key ~/quantity/i)"
+    },
+    "plant": {
+      "value": "1710",
+      "from": "extraction plant name \"US Plant\" → tenant code (documented map)"
+    }
+  },
+  "data": {
+    "material": "TG11",
+    "plant": "1710",
+    "quantity": "21"
+  },
+  "steps": [
+    {
+      "id": "open-app",
+      "action": "openApp",
+      "target": {
+        "text": "Manage Purchase Requisitions - Professional"
+      },
+      "readyWhen": {
+        "role": "button",
+        "name": "Create"
+      }
+    },
+    {
+      "id": "create-draft",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Create"
+      },
+      "readyWhen": {
+        "role": "heading",
+        "name": "New Purchase Requisition"
+      }
+    },
+    {
+      "id": "add-item",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Create",
+        "section": "Items"
+      },
+      "thenMenu": "Material"
+    },
+    {
+      "id": "fill-material",
+      "action": "fill",
+      "target": {
+        "label": "Material"
+      },
+      "value": "{{material}}",
+      "commit": "enter"
+    },
+    {
+      "id": "fill-plant",
+      "action": "fill",
+      "target": {
+        "label": "Plant"
+      },
+      "value": "{{plant}}",
+      "commit": "enter"
+    },
+    {
+      "id": "fill-quantity",
+      "action": "fill",
+      "target": {
+        "label": "Quantity"
+      },
+      "value": "{{quantity}}",
+      "commit": "enter"
+    },
+    {
+      "id": "apply-item",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Apply",
+        "region": "footer"
+      }
+    },
+    {
+      "id": "save",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Create",
+        "region": "footer"
+      }
+    },
+    {
+      "id": "confirm",
+      "action": "extract",
+      "capture": "documentNumber",
+      "from": {
+        "context": "message",
+        "pattern": "\\b\\d{8,10}\\b"
+      }
+    }
+  ]
+}

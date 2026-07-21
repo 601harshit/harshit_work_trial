@@ -1,0 +1,66 @@
+{
+  "flow": "create-purchase-requisition",
+  "description": "Create a Purchase Requisition with one material line item and confirm the document number. Mirrors the input video (material TG11, plant 1710, qty 10) — no account assignment / cost center, which the video does not use. Values parameterized into data for dataset-driven reruns.",
+  "data": {
+    "material": "TG11",
+    "plant": "1710",
+    "quantity": "10"
+  },
+  "steps": [
+    {
+      "id": "open-app",
+      "action": "openApp",
+      "target": { "text": "Manage Purchase Requisitions - Professional" },
+      "readyWhen": { "role": "button", "name": "Create" }
+    },
+    {
+      "id": "create-draft",
+      "action": "click",
+      "target": { "role": "button", "name": "Create" },
+      "readyWhen": { "role": "heading", "name": "New Purchase Requisition" }
+    },
+    {
+      "id": "add-item",
+      "action": "click",
+      "target": { "role": "button", "name": "Create", "section": "Items" },
+      "thenMenu": "Material"
+    },
+    {
+      "id": "fill-material",
+      "action": "fill",
+      "target": { "label": "Material" },
+      "value": "{{material}}",
+      "commit": "enter"
+    },
+    {
+      "id": "fill-plant",
+      "action": "fill",
+      "target": { "label": "Plant" },
+      "value": "{{plant}}",
+      "commit": "enter"
+    },
+    {
+      "id": "fill-quantity",
+      "action": "fill",
+      "target": { "label": "Quantity" },
+      "value": "{{quantity}}",
+      "commit": "enter"
+    },
+    {
+      "id": "apply-item",
+      "action": "click",
+      "target": { "role": "button", "name": "Apply", "region": "footer" }
+    },
+    {
+      "id": "save",
+      "action": "click",
+      "target": { "role": "button", "name": "Create", "region": "footer" }
+    },
+    {
+      "id": "confirm",
+      "action": "extract",
+      "capture": "documentNumber",
+      "from": { "context": "message", "pattern": "\\b\\d{8,10}\\b" }
+    }
+  ]
+}

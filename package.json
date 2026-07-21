@@ -1,0 +1,29 @@
+{
+  "name": "harshit_work_trial",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "run": "tsx src/run.ts",
+    "extract": "tsx src/extract/cli.ts",
+    "e2e": "tsx src/run.ts --flow flows/create-purchase-requisition.flow.json --browserbase",
+    "e2e:local": "tsx src/run.ts --flow flows/create-purchase-requisition.flow.json --local",
+    "all": "npm install && npx playwright install chromium && tsx src/pipeline.ts 'input/J45 PR -_ PO -_ SI.mp4' --local",
+    "all:browserbase": "npm install && npx playwright install chromium && tsx src/pipeline.ts 'input/J45 PR -_ PO -_ SI.mp4' --browserbase",
+    "pipeline": "tsx src/pipeline.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "dotenv": "^17.4.2",
+    "playwright": "^1.61.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@google/genai": "^2.12.0",
+    "zod": "^4.4.3"
+  }
+}

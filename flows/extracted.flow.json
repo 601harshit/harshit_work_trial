@@ -1,0 +1,262 @@
+{
+  "flow": "create-purchase-order-and-post-goods-receipt",
+  "description": "Create a standard purchase order, then post a goods receipt for that purchase order.",
+  "data": {
+    "searchCurrency": "usd",
+    "searchMaterial": "TG11",
+    "orderQuantity": "21",
+    "netPrice": "10",
+    "purchasingDocument": "4500055191"
+  },
+  "steps": [
+    {
+      "id": "open-manage-po-app",
+      "action": "openApp",
+      "target": {
+        "text": "Manage Purchase Orders"
+      }
+    },
+    {
+      "id": "click-create-po",
+      "action": "click",
+      "target": {
+        "text": "Create"
+      },
+      "thenMenu": "Ctrl+Enter"
+    },
+    {
+      "id": "open-currency-vh",
+      "action": "click",
+      "target": {
+        "label": "Currency"
+      }
+    },
+    {
+      "id": "search-currency",
+      "action": "fill",
+      "target": {
+        "role": "searchbox",
+        "section": "Select: Currency"
+      },
+      "value": "{{searchCurrency}}"
+    },
+    {
+      "id": "click-go-currency",
+      "action": "click",
+      "target": {
+        "text": "Go"
+      }
+    },
+    {
+      "id": "select-currency",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "United States Dollar"
+      }
+    },
+    {
+      "id": "open-purch-group-vh",
+      "action": "click",
+      "target": {
+        "label": "Purchasing Group"
+      }
+    },
+    {
+      "id": "select-purch-group",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "Group 001"
+      }
+    },
+    {
+      "id": "open-company-code-vh",
+      "action": "click",
+      "target": {
+        "label": "Company Code"
+      }
+    },
+    {
+      "id": "select-company-code",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "Velotics Inc."
+      }
+    },
+    {
+      "id": "open-purch-org-vh",
+      "action": "click",
+      "target": {
+        "label": "Purchasing Organization"
+      }
+    },
+    {
+      "id": "select-purch-org",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "Purch. Org. 1710"
+      }
+    },
+    {
+      "id": "open-supplier-vh",
+      "action": "click",
+      "target": {
+        "label": "Supplier"
+      }
+    },
+    {
+      "id": "select-supplier",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "Carbon Tec Inc."
+      }
+    },
+    {
+      "id": "click-create-item",
+      "action": "click",
+      "target": {
+        "text": "Create"
+      },
+      "thenMenu": "Ctrl+New"
+    },
+    {
+      "id": "open-material-vh",
+      "action": "click",
+      "target": {
+        "label": "Material"
+      }
+    },
+    {
+      "id": "search-material",
+      "action": "fill",
+      "target": {
+        "role": "searchbox",
+        "section": "Select: Material"
+      },
+      "value": "{{searchMaterial}}"
+    },
+    {
+      "id": "click-search-material",
+      "action": "click",
+      "target": {
+        "label": "Search"
+      }
+    },
+    {
+      "id": "select-material",
+      "action": "click",
+      "target": {
+        "role": "row",
+        "text": "Trad.Good 11,PD,Reg.Trading"
+      }
+    },
+    {
+      "id": "fill-order-quantity",
+      "action": "fill",
+      "target": {
+        "label": "Order Quantity"
+      },
+      "value": "{{orderQuantity}}"
+    },
+    {
+      "id": "fill-net-price",
+      "action": "fill",
+      "target": {
+        "label": "Net Order Price"
+      },
+      "value": "{{netPrice}}"
+    },
+    {
+      "id": "click-order",
+      "action": "click",
+      "target": {
+        "text": "Order"
+      }
+    },
+    {
+      "id": "go-home",
+      "action": "click",
+      "target": {
+        "label": "Home"
+      }
+    },
+    {
+      "id": "open-post-goods-receipt-app",
+      "action": "openApp",
+      "target": {
+        "text": "Post Goods Receipt for Purchasing Document"
+      }
+    },
+    {
+      "id": "fill-purchasing-document",
+      "action": "fill",
+      "target": {
+        "label": "Purchasing Document"
+      },
+      "value": "{{purchasingDocument}}"
+    },
+    {
+      "id": "select-purchasing-document",
+      "action": "click",
+      "target": {
+        "text": "4500055191"
+      }
+    },
+    {
+      "id": "click-scan",
+      "action": "click",
+      "target": {
+        "text": "Scan"
+      }
+    },
+    {
+      "id": "close-camera",
+      "action": "click",
+      "target": {
+        "label": "Close"
+      }
+    },
+    {
+      "id": "select-item-checkbox",
+      "action": "click",
+      "target": {
+        "role": "checkbox",
+        "section": "Items (1)"
+      }
+    },
+    {
+      "id": "open-storage-loc-vh",
+      "action": "click",
+      "target": {
+        "label": "Storage Location"
+      }
+    },
+    {
+      "id": "select-storage-loc",
+      "action": "click",
+      "target": {
+        "text": "Std. storage 1"
+      }
+    },
+    {
+      "id": "click-post",
+      "action": "click",
+      "target": {
+        "text": "Post"
+      }
+    },
+    {
+      "id": "extract-document-number",
+      "action": "extract",
+      "capture": "documentNumber",
+      "from": {
+        "context": "message",
+        "pattern": "\\b\\d{10}\\b"
+      }
+    }
+  ]
+}

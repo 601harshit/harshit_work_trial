@@ -1,0 +1,9 @@
+node_modules/
+.env
+output/
+recon/out/
+*.log
+
+.DS_Store
+
+.claude/settings.local.json
